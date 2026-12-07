@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: telegram-ai-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /health
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: GEMINI_API_KEYS
+        sync: false
+      - key: GROQ_API_KEYS
+        sync: false
+      - key: OPENROUTER_API_KEYS
+        sync: false
+      - key: CEREBRAS_API_KEYS
+        sync: false
+      - key: MISTRAL_API_KEYS
+        sync: false
+      - key: DEEPSEEK_API_KEYS
+        sync: false
+      - key: OPENAI_API_KEYS
+        sync: false
+      - key: AI_PROVIDER_ORDER
+        value: gemini,groq,openrouter,cerebras,mistral,deepseek,openai
+      - key: DEFAULT_AI_MODEL
+        value: auto
+      - key: SHOW_AI_SOURCE
+        value: "true"
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB_NAME
+        value: telegram_ai_bot
+      - key: ALLOWED_USER_IDS
+        sync: false
+      - key: ADMIN_USER_IDS
+        sync: false
+      - key: WEBHOOK_URL
+        sync: false
